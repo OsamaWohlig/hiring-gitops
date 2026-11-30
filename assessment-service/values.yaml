@@ -31,6 +31,8 @@ config:
   LLM_PROVIDER: "gemini"
   GOOGLE_CLOUD_PROJECT: "wohlig"
   GOOGLE_CLOUD_LOCATION: "global"
+  # Resume files go to this Cloud Storage bucket (hiring-system migration 0051)
+  RESUME_BUCKET: "wohlig-hiring-resumes"
 
 # Ingress configuration
 ingress:
