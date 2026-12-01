@@ -13,10 +13,10 @@ service:
 resources:
   requests:
     memory: "128Mi"
-    cpu: "50m"
+    cpu: "250m"
   limits:
     memory: "256Mi"
-    cpu: "100m"
+    cpu: "1000m"
 
 secretName: workflow-engine-secret
 
