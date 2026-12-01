@@ -20,6 +20,15 @@ resources:
 
 secretName: assessment-service-secret
 
+# Cloud SQL (hiring-db) connection through the Auth Proxy sidecar.
+# Off until the switch from Supabase; see docs/cloud-sql-migration-plan.md
+# in the Hiring_System repo. Signs in to Google via Workload Identity
+# (hiring-system/default), no key file.
+cloudSqlProxy:
+  enabled: false
+  image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.26.3
+  instance: wohlig:asia-south1:hiring-db
+
 config:
   PORT: "4003"
   JWT_ISSUER: "https://identity.wohlig.com"
