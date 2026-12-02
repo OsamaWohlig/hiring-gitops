@@ -16,6 +16,54 @@ spec:
         app: {{ .Values.service.name }}
     spec:
       serviceAccountName: {{ .Values.serviceAccountName }}
+      {{- if and .Values.cloudSqlProxy .Values.cloudSqlProxy.enabled }}
+      # Cloud SQL Auth Proxy as a native sidecar: starts (and passes its
+      # startup check) before the service, stops after it. The service then
+      # connects to 127.0.0.1:5432 (DATABASE_URL in the secret).
+      initContainers:
+      - name: cloud-sql-proxy
+        image: {{ .Values.cloudSqlProxy.image }}
+        restartPolicy: Always
+        args:
+        {{- if .Values.cloudSqlProxy.credentialsSecret }}
+        - "--credentials-file=/secrets/cloudsql/cloudsql-sa.json"
+        {{- end }}
+        - "--port=5432"
+        - "--structured-logs"
+        - "--health-check"
+        - "--http-address=0.0.0.0"
+        - "--http-port=9090"
+        - "--exit-zero-on-sigterm"
+        - {{ .Values.cloudSqlProxy.instance | quote }}
+        startupProbe:
+          httpGet:
+            path: /startup
+            port: 9090
+          periodSeconds: 2
+          failureThreshold: 30
+        livenessProbe:
+          httpGet:
+            path: /liveness
+            port: 9090
+          periodSeconds: 30
+          failureThreshold: 4
+        {{- if .Values.cloudSqlProxy.credentialsSecret }}
+        volumeMounts:
+        - name: cloudsql-sa
+          mountPath: /secrets/cloudsql
+          readOnly: true
+        {{- end }}
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+      {{- end }}
       containers:
       - name: {{ .Values.service.name }}
         image: {{ .Values.registry }}/{{ .Values.projectId }}/{{ .Values.repository }}/{{ .Values.service.name }}:{{ .Values.service.imageTag }}
@@ -40,3 +88,9 @@ spec:
           limits:
             memory: {{ .Values.resources.limits.memory }}
             cpu: {{ .Values.resources.limits.cpu }}
+      {{- if and .Values.cloudSqlProxy .Values.cloudSqlProxy.enabled .Values.cloudSqlProxy.credentialsSecret }}
+      volumes:
+      - name: cloudsql-sa
+        secret:
+          secretName: {{ .Values.cloudSqlProxy.credentialsSecret }}
+      {{- end }}

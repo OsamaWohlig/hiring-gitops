@@ -20,6 +20,19 @@ resources:
 
 secretName: scoring-service-secret
 
+# Cloud SQL (hiring-db) connection through the Auth Proxy sidecar.
+# ON since 2026-12-02 (hiring moved from Supabase); see docs/cloud-sql-migration-plan.md
+# in the Hiring_System repo. Signs in to Google via Workload Identity
+# (hiring-system/default), no key file.
+cloudSqlProxy:
+  enabled: true
+  image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.26.3
+  instance: wohlig:asia-south1:hiring-db
+  # TEMPORARY (2026-12-02): key file of employee-api-cloudsql, borrowed until a
+  # wohlig owner grants roles/cloudsql.client to hiring-system/default (see
+  # docs/cloud-sql-migration-plan.md). Then remove this line (Workload Identity).
+  credentialsSecret: platform-service-cloudsql-sa
+
 config:
   PORT: "4004"
   JWT_ISSUER: "https://identity.wohlig.com"
