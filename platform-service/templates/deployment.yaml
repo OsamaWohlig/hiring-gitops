@@ -25,6 +25,9 @@ spec:
         image: {{ .Values.cloudSqlProxy.image }}
         restartPolicy: Always
         args:
+        {{- if .Values.cloudSqlProxy.credentialsSecret }}
+        - "--credentials-file=/secrets/cloudsql/cloudsql-sa.json"
+        {{- end }}
         - "--port=5432"
         - "--structured-logs"
         - "--health-check"
@@ -44,6 +47,12 @@ spec:
             port: 9090
           periodSeconds: 30
           failureThreshold: 4
+        {{- if .Values.cloudSqlProxy.credentialsSecret }}
+        volumeMounts:
+        - name: cloudsql-sa
+          mountPath: /secrets/cloudsql
+          readOnly: true
+        {{- end }}
         securityContext:
           runAsNonRoot: true
           allowPrivilegeEscalation: false
@@ -79,3 +88,9 @@ spec:
           limits:
             memory: {{ .Values.resources.limits.memory }}
             cpu: {{ .Values.resources.limits.cpu }}
+      {{- if and .Values.cloudSqlProxy .Values.cloudSqlProxy.enabled .Values.cloudSqlProxy.credentialsSecret }}
+      volumes:
+      - name: cloudsql-sa
+        secret:
+          secretName: {{ .Values.cloudSqlProxy.credentialsSecret }}
+      {{- end }}
