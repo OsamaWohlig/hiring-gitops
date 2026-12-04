@@ -6,7 +6,7 @@ repository: hiring-system
 
 service:
   name: gateway
-  imageTag: 225c347bc14d4a355e2d7d9c2daf3884fc9169c2
+  imageTag: 646c21a5bc818e644d7d685debff50155c92cb4e
   port: 4000
   replicas: 1
 
