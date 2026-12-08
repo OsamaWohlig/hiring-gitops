@@ -6,7 +6,7 @@ repository: hiring-system
 
 service:
   name: workflow-engine
-  imageTag: 80c358afd47cb681c2c90da4f18c6fa61e6dc9a2
+  imageTag: cd97b531c0506f3691b7186f5f07b0793c821542
   port: 4002
   replicas: 1
 
