@@ -6,7 +6,7 @@ repository: hiring-system
 
 service:
   name: scoring-service
-  imageTag: 80c358afd47cb681c2c90da4f18c6fa61e6dc9a2
+  imageTag: d81255048654c2dde3219559792b3f011361ff22
   port: 4004
   replicas: 1
 
