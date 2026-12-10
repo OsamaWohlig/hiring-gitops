@@ -6,7 +6,7 @@ repository: hiring-system
 
 service:
   name: admin-console
-  imageTag: 05483beb703c09406847cceab972dc3f8101e088
+  imageTag: 491249f71e461aaa3938a34cc3ffcfe34454f2b1
   port: 8080
   replicas: 1
 
