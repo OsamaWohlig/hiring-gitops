@@ -6,7 +6,7 @@ repository: hiring-system
 
 service:
   name: notification-service
-  imageTag: ad5792572ca676131bbd43ec4370abb6248f5291
+  imageTag: a7a00f8ad0670972e410876ab27303f699e0d5db
   port: 4005
   replicas: 1
 
