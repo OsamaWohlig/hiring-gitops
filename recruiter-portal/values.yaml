@@ -6,7 +6,7 @@ repository: hiring-system
 
 service:
   name: recruiter-portal
-  imageTag: 220632b08679eab0c974bdce3293b9a8dd871fb1
+  imageTag: 17f4f1e2c03cfd793853f4c5c1f94b59e2cbb768
   port: 8080
   replicas: 1
 
