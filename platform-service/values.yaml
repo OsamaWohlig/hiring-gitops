@@ -6,7 +6,7 @@ repository: hiring-system
 
 service:
   name: platform-service
-  imageTag: 977da6eba368ce658641e9f5688415696b10a94f
+  imageTag: 37b04ac80f98f9a2f1e5566bf70a56c3efaba9c9
   port: 4007
   replicas: 1
 
