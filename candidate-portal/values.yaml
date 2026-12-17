@@ -6,7 +6,7 @@ repository: hiring-system
 
 service:
   name: candidate-portal
-  imageTag: f6d80ec2c72f82407a46523d0da0d3524d5d9481
+  imageTag: 0d8fa3a5bf09dc341f3d3e1f5a6e1b34064e9a39
   port: 8080
   replicas: 1
 
