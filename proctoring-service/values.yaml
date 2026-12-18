@@ -6,7 +6,7 @@ repository: hiring-system
 
 service:
   name: proctoring-service
-  imageTag: de5222f54b09a9a71a1af3a043d97053d92eab14
+  imageTag: 3f03c91cf7a8ae34c030cab656992c2058e40878
   port: 4006
   replicas: 1
 
