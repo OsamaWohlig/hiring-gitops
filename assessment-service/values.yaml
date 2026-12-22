@@ -6,7 +6,7 @@ repository: hiring-system
 
 service:
   name: assessment-service
-  imageTag: 84bca8a6da705fdd3781b90ed7492b53f0c4201d
+  imageTag: cfcbf6a54b325cf1cfce6a886c294d85242ddef1
   port: 4003
   replicas: 1
 
