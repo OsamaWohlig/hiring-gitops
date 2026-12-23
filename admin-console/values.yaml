@@ -8,7 +8,7 @@ service:
   name: admin-console
   imageTag: c540e89d412ced1aed3d05e9c710179bada7f91c
   port: 8080
-  replicas: 1
+  replicas: 0   # switched off 23 Dec 2026 (not in use); set to 1 and ingress.enabled true to bring back
 
 resources:
   requests:
@@ -20,7 +20,7 @@ resources:
 
 # Ingress configuration
 ingress:
-  enabled: true
+  enabled: false
   fqdn: hiring-admin-console.wohlig.com
   tls:
     enabled: false
