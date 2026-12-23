@@ -6,7 +6,7 @@ repository: hiring-system
 
 service:
   name: interview-service
-  imageTag: 39b00dada60d4b48402e1e220bdf4bca17824d0b
+  imageTag: c540e89d412ced1aed3d05e9c710179bada7f91c
   port: 3001
   replicas: 1
 
