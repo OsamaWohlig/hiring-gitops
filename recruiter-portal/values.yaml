@@ -21,7 +21,7 @@ resources:
 # Ingress configuration
 ingress:
   enabled: true
-  fqdn: hiring-recruiter-portal.wohlig.com
+  fqdn: hiring.wohlig.com
   tls:
     enabled: false
     secretName: ""
